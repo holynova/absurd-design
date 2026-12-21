@@ -1,0 +1,23 @@
+# Absurd Daily · 荒诞日常
+
+[简体中文](README.zh-CN.md) · [Source](https://github.com/holynova/absurd-design)
+
+A commuter wears a saucepan as headphones. A repair crew changes the moon. Explore 110 AI-generated photographs across three volumes, from improvised household fixes to impossible landscapes. The scenes are fictional.
+
+![Gallery with a cloud on a tricycle and four everyday inventions](assets/screenshot.png)
+
+## Browse
+
+Filter by volume or search a title in Chinese or an image number. Use the arrow keys or swipe to change pictures and Escape to close. Heart a picture to keep it in this browser. Share a direct link or download the full-size WebP. The gallery loads thumbnails first.
+
+## Run locally
+
+Use Node.js 22+, pnpm and Python 3. The website is static. The checked-in assets include both sizes of every picture.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run check
+pnpm run preview
+```
+
+Open [localhost:4186](http://127.0.0.1:4186/). The production site uses Umami for traffic statistics. Version 1.0.0.
