@@ -2,7 +2,7 @@
 
 [English](README.md) · [打开画廊](https://absurd-design.xiaosang.cc/) · [源码](https://github.com/holynova/absurd-design)
 
-有人把锅当耳机，有人爬上路灯给月亮换灯泡。三辑共 110 张 AI 生成的虚构影像，从日用品改造一路走到不可能的风景。
+有人把锅当耳机，有人爬上路灯给月亮换灯泡。五辑共 210 张 AI 生成的虚构影像，从日用品改造一路走到不可能的风景。
 
 ![首页展示三轮车运云和四件日常发明](assets/screenshot.png)
 
@@ -20,6 +20,6 @@ pnpm run check
 pnpm run preview
 ```
 
-打开[本地画廊](http://127.0.0.1:4186/)。正式站使用 Umami 统计访问量。当前版本为 1.0.0。
+打开[本地画廊](http://127.0.0.1:4186/)。正式站使用 Umami 统计访问量。当前版本为 1.0.1。
 
 <img width="148" src="assets/qr.png" alt="扫码打开画廊">
