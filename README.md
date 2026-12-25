@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [Open gallery](https://absurd-design.xiaosang.cc/) · [Source](https://github.com/holynova/absurd-design)
 
-A commuter wears a saucepan as headphones. A repair crew changes the moon. Explore 210 AI-generated photographs across five volumes, from improvised household fixes to impossible landscapes. The scenes are fictional.
+A commuter wears a saucepan as headphones. A repair crew changes the moon. Explore 235 AI-generated photographs across six volumes, from improvised household fixes and impossible landscapes to a Christmas special where Santa waits in line at a parcel locker. The scenes are fictional.
 
 ![Gallery with a cloud on a tricycle and four everyday inventions](assets/screenshot.png)
 
@@ -20,6 +20,6 @@ pnpm run check
 pnpm run preview
 ```
 
-Open [localhost:4186](http://127.0.0.1:4186/). The production site uses Umami for traffic statistics. Version 1.0.1.
+Open [localhost:4186](http://127.0.0.1:4186/). The production site uses Umami for traffic statistics. Version 1.0.2.
 
 <img width="148" src="assets/qr.png" alt="Scan to open the gallery">

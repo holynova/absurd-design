@@ -9,7 +9,7 @@ download:"M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6",share:"M12 15V2m-5 5 5-5 5 5M7 10H
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
 $$('i').forEach(i=>i.innerHTML=icon(i.dataset.i))
 const viewer=$('#viewer'),grid=$('#grid'),input=$('input'),actions=$('#actions'),large=$('#large')
-const all=Object.keys(titles).map(Number),vol=n=>[10,60,110,160,210].findIndex(end=>n<=end)+1,num=n=>String(n).padStart(3,'0')
+const all=Object.keys(titles).map(Number),vol=n=>[10,60,110,160,210,235].findIndex(end=>n<=end)+1,num=n=>String(n).padStart(3,'0')
 let likes=new Set(),filter=0,current,sequence=[],timer
 try{likes=new Set(JSON.parse(localStorage.getItem('absurd-hearts')||'[]'))}catch{}
 const liked=n=>likes.has(n)?'liked':''

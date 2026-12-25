@@ -21,28 +21,28 @@ try{
  await page.screenshot({path:out+width+'.png'})
  if(width===1440&&!live&&process.argv.includes("--poster"))await page.screenshot({path:"public/poster.jpg",clip:{x:0,y:0,width:1440,height:756},quality:90})
  assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
- assert.equal(await page.locator('figure').count(),210)
- for(const [i,n] of [1,11,61,111,161].entries()){
+ assert.equal(await page.locator('figure').count(),235)
+ for(const [i,n] of [1,11,61,111,161,211].entries()){
   await page.locator('nav button').nth(i+1).click()
-  assert.equal(await page.locator('figure').count(),i===0?10:50)
+  assert.equal(await page.locator('figure').count(),i===0?10:i===5?25:50)
   assert.equal(await page.locator('figure button.photo').first().getAttribute('data-id'),String(n))
  }
- await page.click('[data-id="161"]');await page.keyboard.press('ArrowRight')
- await page.waitForSelector('#large[src="p/162.webp"]')
+ await page.click('[data-id="211"]');await page.keyboard.press('ArrowRight')
+ await page.waitForSelector('#large[src="p/212.webp"]')
  await page.click('#keep');await page.click('#share')
  if(qr){
  let wait=page.waitForEvent('download');await page.click('#card')
  let p=PNG.sync.read(fs.readFileSync(await (await wait).path()))
  let code=jsQR(p.data,p.width,p.height)
- assert.equal(code?.data,'https://absurd-design.xiaosang.cc/#162')
+ assert.equal(code?.data,'https://absurd-design.xiaosang.cc/#212')
  }else await page.click('#dismiss')
  await page.keyboard.press('Escape');await page.click('#saved');assert.equal(await page.locator('figure').count(),1)
- await page.click('nav button:first-child');await page.click('#search');await page.fill('input','210')
+ await page.click('nav button:first-child');await page.click('#search');await page.fill('input','235')
  assert.equal(await page.locator('figure').count(),1)
- await page.goto(url+'#210');await page.reload({waitUntil:'domcontentloaded'})
- await page.waitForSelector('#large[src="p/210.webp"]')
+ await page.goto(url+'#235');await page.reload({waitUntil:'domcontentloaded'})
+ await page.waitForSelector('#large[src="p/235.webp"]')
  await page.locator('#large').evaluate(el=>el.decode())
- const download=page.waitForEvent('download');await page.click('#download');assert((await download).suggestedFilename().includes('210'))
+ const download=page.waitForEvent('download');await page.click('#download');assert((await download).suggestedFilename().includes('235'))
  await page.close();console.log('passed',width)
  }
 }finally{await browser?.close();server?.kill()}
