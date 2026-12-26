@@ -44,7 +44,9 @@ function toggle(n){
  $('#keep').className=liked(n);$('#keep').setAttribute('aria-pressed',likes.has(n))
  render()
 }
+const filterScrollY=()=>scrollY+Math.min(0,$('.hero').getBoundingClientRect().bottom)
 function select(i){
+ const y=filterScrollY()
  filter=i;group='';input.value='';$('#find').hidden=true
  const topics=volumes[i-1]?.groups
  groups.hidden=!topics
@@ -53,10 +55,10 @@ function select(i){
   const button=document.createElement('button')
   button.textContent=name||'本辑全部'
   button.dataset.group=name
-  button.onclick=()=>{group=name;input.value='';render();$('.bar').scrollIntoView()}
+  button.onclick=()=>{group=name;input.value='';render()}
   groups.append(button)
  }
- render();$('.bar').scrollIntoView()
+ render();scrollTo(0,y)
 }
 for(const i of [0,...order]){
  const button=document.createElement('button')
@@ -73,8 +75,9 @@ for(const i of [0,...order]){
 $('#saved').onclick=()=>select(filter==='saved'?0:'saved')
 $('#view').onclick=e=>e.currentTarget.setAttribute('aria-pressed',grid.classList.toggle('dense'))
 $('#search').onclick=()=>{
+ const y=filterScrollY()
  $('#find').hidden=!$('#find').hidden
- input.value='';render();$('.bar').scrollIntoView()
+ input.value='';render();scrollTo(0,y)
  if(!$('#find').hidden)input.focus()
 }
 $('#find button').onclick=$('#search').onclick
