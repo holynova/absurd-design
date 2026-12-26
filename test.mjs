@@ -25,6 +25,24 @@ try{
  assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
  assert.equal(await page.locator('figure').count(),515)
  assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'236')
+ const scrollPosition=()=>page.evaluate(()=>window.scrollY)
+ const pinnedAt=await page.locator('.bar').evaluate(bar=>Math.round(bar.getBoundingClientRect().top))
+ for(const selector of ['[data-vol="8"]','[data-group="端午节"]','#search','#find button']){
+  await page.click(selector)
+  assert.equal(await scrollPosition(),0,`${width} ${selector} moved the page`)
+ }
+ await page.evaluate(y=>scrollTo(0,y),pinnedAt)
+ for(const selector of ['[data-vol="0"]','[data-vol="8"]']){
+  await page.click(selector)
+  assert.equal(await scrollPosition(),pinnedAt,`${width} ${selector} shifted the pinned filters`)
+ }
+ await page.evaluate(()=>scrollBy(0,innerHeight*2))
+ await page.click('[data-vol="1"]')
+ const bar=await page.locator('.bar').boundingBox()
+ const firstPhoto=await page.locator('figure .photo').first().boundingBox()
+ assert.equal(bar.y,0)
+ assert(Math.abs(firstPhoto.y-bar.height)<=1)
+ await page.evaluate(()=>scrollTo(0,0))
  for(const [i,n] of [1,11,61,111,161,211,236,336].entries()){
   await page.click('[data-vol="'+(i+1)+'"]')
   assert.equal(await page.locator('figure').count(),[10,50,50,50,50,25,100,180][i])
