@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 const {titles,volumes}=vm.runInNewContext(fs.readFileSync('public/catalog.js','utf8')+';({titles,volumes})')
 const total=Object.keys(titles).length
-assert.equal(total,455)
+assert.equal(total,515)
 assert.equal(new Set(Object.values(titles)).size,total)
 assert.equal(volumes.at(-1).end,total)
 let start=1

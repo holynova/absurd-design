@@ -129,15 +129,19 @@ $('#copy').onclick=async()=>{
  actions.hidden=true
  try{await navigator.clipboard.writeText(location.href);notify('链接已复制')}catch{prompt('复制作品链接',location.href)}
 }
-$('#card').onclick=async()=>{
+$('#card').onclick=async function saveShareCard(){
  const n=current,qr=new Image(),photo=new Image()
  qr.src='qr/'+n+'.png';photo.src=large.src;actions.hidden=true
  try{
  await Promise.all([photo.decode(),qr.decode()])
  const c=document.createElement('canvas'),g=c.getContext('2d')
  c.width=1080;c.height=1560;g.fillStyle='#f8f7f0';g.fillRect(0,0,1080,1560)
- g.drawImage(photo,48,48,984,1312);g.fillStyle='#1c1b18';g.font='bold 57px sans-serif';g.fillText(titles[n],50,1449)
- g.fillStyle='#d43815';g.font='bold 29px sans-serif';g.fillText('荒诞日常   /   № '+num(n)+'   ·   AI 影像',52,1514)
+ const scale=Math.min(984/photo.width,1312/photo.height)
+ const w=photo.width*scale,h=photo.height*scale
+ g.drawImage(photo,(1080-w)/2,48+(1312-h)/2,w,h)
+ g.fillStyle='#1c1b18';g.font='bold 57px sans-serif';g.fillText(titles[n],50,1430)
+ g.fillStyle='#d43815';g.font='bold 29px sans-serif';g.fillText('荒诞日常   /   № '+num(n)+'   ·   AI 影像',52,1484)
+ g.fillStyle='#55534d';g.font='26px monospace';g.fillText('absurd-design.xiaosang.cc/#'+n,52,1530)
  g.drawImage(qr,856,1372,176,176)
  const a=document.createElement('a');a.href=c.toDataURL();a.download=titles[n]+'-分享卡.png';a.click()
  }catch{notify('分享卡生成失败，请稍后重试')}

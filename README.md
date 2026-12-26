@@ -2,10 +2,10 @@
 
 [简体中文](README.zh-CN.md) · [Open gallery](https://absurd-design.xiaosang.cc/) · [Source](https://github.com/holynova/absurd-design)
 
-A man rolls up the surf like a carpet. A combine harvests scallions in a bowl of noodles. A dragon boat crew tries to park. Explore 455 fictional AI photographs across eight volumes.
+A man rolls up the surf like a carpet. A combine harvests scallions in a bowl of noodles. A dragon boat crew tries to park. Explore 515 fictional AI photographs across eight volumes.
 
 - Volume 7 adds 100 scenes (236–335) in ten settings, from produce markets to late-night streets.
-- Volume 8 adds 120 photographs (336–455) for twelve holidays, ten per holiday. The original 25-picture Christmas special (211–235) stays in volume 6.
+- Volume 8 adds 180 photographs (336–515) for eighteen holidays, ten per holiday. The original 25-picture Christmas special (211–235) stays in volume 6.
 
 ![Gallery with the rolled-up surf and street scenes](assets/screenshot.png)
 
@@ -23,6 +23,6 @@ pnpm run check
 pnpm run preview
 ```
 
-Open [localhost:4186](http://127.0.0.1:4186/). The production site uses Umami for traffic statistics. Version 1.1.0.
+Open [localhost:4186](http://127.0.0.1:4186/). The production site uses Umami for traffic statistics. Version 1.1.1.
 
 <img width="148" src="assets/qr.png" alt="Scan to open the gallery">

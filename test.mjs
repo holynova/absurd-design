@@ -6,11 +6,11 @@ import jsQR from 'jsqr'
 import {PNG} from 'pngjs'
 let live=process.argv.includes('--live'),qr=process.argv.includes('--qr'),out=process.env.QA_DIR||'../audit/'
 fs.mkdirSync(out,{recursive:true})
-let server=live?null:spawn('python3',['-m','http.server','4186','--bind','127.0.0.1','--directory','public'],{stdio:'ignore'})
+let server=live?null:spawn('python3',['-m','http.server','4197','--bind','127.0.0.1','--directory','public'],{stdio:'ignore'})
 let browser
 try{
  browser=await chromium.launch({channel:'chrome',headless:true})
- let url=live?'https://absurd-design.xiaosang.cc/':'http://127.0.0.1:4186/'
+ let url=live?'https://absurd-design.xiaosang.cc/':'http://127.0.0.1:4197/'
  for(let [width,height] of [[1440,960],[390,844]]){
  let page=await browser.newPage({viewport:{width,height},hasTouch:width<500})
  page.setDefaultTimeout(8000)
@@ -23,14 +23,14 @@ try{
  await page.screenshot({path:out+width+'.png'})
  if(width===1440&&!live&&process.argv.includes("--poster"))await page.screenshot({path:"public/poster.jpg",clip:{x:0,y:0,width:1440,height:756},quality:90})
  assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
- assert.equal(await page.locator('figure').count(),455)
+ assert.equal(await page.locator('figure').count(),515)
  assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'236')
  for(const [i,n] of [1,11,61,111,161,211,236,336].entries()){
   await page.click('[data-vol="'+(i+1)+'"]')
-  assert.equal(await page.locator('figure').count(),[10,50,50,50,50,25,100,120][i])
+  assert.equal(await page.locator('figure').count(),[10,50,50,50,50,25,100,180][i])
   assert.equal(await page.locator('figure button.photo').first().getAttribute('data-id'),String(n))
  }
- for(const [i,first,count] of [[7,236,10],[8,336,12]]){
+ for(const [i,first,count] of [[7,236,10],[8,336,18]]){
   await page.click('[data-vol="'+i+'"]')
   const buttons=page.locator('#groups button')
   assert.equal(await buttons.count(),count+1)
@@ -61,17 +61,22 @@ try{
  await page.keyboard.press('Escape');await page.click('#saved');assert.equal(await page.locator('figure').count(),1)
  await page.click('nav button:first-child');await page.click('#search');await page.fill('input','中秋节')
  assert.equal(await page.locator('figure').count(),10)
+ await page.fill('input','重阳节')
+ assert.equal(await page.locator('figure').count(),10)
+ assert.equal(await page.locator('figure .photo').last().getAttribute('data-id'),'515')
  await page.fill('input','235')
  assert.equal(await page.locator('figure').count(),1)
- await page.goto(url+'#455');await page.reload({waitUntil:'domcontentloaded'})
- await page.waitForSelector('#large[src="p/455.webp"]')
+ await page.goto(url+'#515');await page.reload({waitUntil:'domcontentloaded'})
+ await page.waitForSelector('#large[src="p/515.webp"]')
  await page.locator('#large').evaluate(el=>el.decode())
- const download=page.waitForEvent('download');await page.click('#download');assert((await download).suggestedFilename().includes('455'))
+ const download=page.waitForEvent('download');await page.click('#download');assert((await download).suggestedFilename().includes('515'))
  if(qr){
   await page.click('#share')
   const wait=page.waitForEvent('download');await page.click('#card')
-  const p=PNG.sync.read(fs.readFileSync(await (await wait).path()))
-  assert.equal(jsQR(p.data,p.width,p.height)?.data,'https://absurd-design.xiaosang.cc/#455')
+  const file=await wait
+  if(width===390)await file.saveAs(out+'card-515.png')
+  const p=PNG.sync.read(fs.readFileSync(await file.path()))
+  assert.equal(jsQR(p.data,p.width,p.height)?.data,'https://absurd-design.xiaosang.cc/#515')
  }
  assert.deepEqual(errors,[])
  await page.close();console.log('passed',width)
