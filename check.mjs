@@ -30,5 +30,5 @@ for(let n=1;n<=total;n++){
  }
  assert(fs.existsSync('public/qr/'+n+'.png'),'Missing QR '+n)
 }
-new vm.Script(fs.readFileSync('public/app.js','utf8'))
+for(const file of ['app.js','viewer.js'])new vm.Script(fs.readFileSync('public/'+file,'utf8'),{filename:file})
 console.log(total+' works in '+volumes.length+' volumes, two unique sizes and a QR code each')
