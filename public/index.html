@@ -1,12 +1,12 @@
 <!doctype html><html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <title>荒诞日常 · 设计得很好，下次别设计了</title>
 <meta name="description" content="八辑、515 张荒诞日常 AI 影像。有人在海边卷起浪花，有人在面碗里收葱，还有人给龙舟找车位。">
 <link rel="canonical" href="https://absurd-design.xiaosang.cc/">
 <meta property="og:title" content="荒诞日常 · 设计得很好，下次别设计了"><meta property="og:description" content="515 幅一本正经的荒诞影像"><meta property="og:url" content="https://absurd-design.xiaosang.cc/"><meta property="og:image" content="https://absurd-design.xiaosang.cc/poster.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css">
 <script defer src="https://cloud.umami.is/script.js" data-domains="absurd-design.xiaosang.cc" data-website-id="e01c9f78-4607-4e60-b01c-77c8190b12b4"></script>
-<script defer src="catalog.js"></script><script defer src="app.js"></script></head><body>
+<script defer src="catalog.js"></script><script defer src="app.js"></script><script defer src="viewer.js"></script></head><body>
 <header><a class="brand" href="./"><img src="icon.svg" alt="">荒诞日常</a><div class="links"><button id="saved"><i data-i="heart"></i>我的收藏 <small>0</small></button><button id="about">关于</button><a class="git" href="https://github.com/holynova/absurd-design" target="_blank" rel="noopener">GitHub <i data-i="out"></i></a></div></header>
 <main>
 <section class="hero">
@@ -20,9 +20,36 @@
 <div id="groups" role="group" aria-label="按主题浏览" hidden></div>
 <div id="find" hidden><input type="search" placeholder="搜索作品名、主题或编号" aria-label="作品名、主题或编号"><button aria-label="关闭搜索"><i data-i="close"></i></button></div>
 <section id="grid" aria-label="作品"></section><p id="empty" hidden></p></main>
-<footer>荒诞日常 · AI 影像集 &nbsp; v1.1.1 <a href="#top">回到顶部 ↑</a></footer>
-<dialog id="info"><button class="close" aria-label="关闭"><i data-i="close"></i></button><img src="icon.svg" width="52" alt=""><h2>荒诞日常</h2><p>如果耳机是口锅，地铁里能听见什么？</p><p>八辑共 515 张。有人拿锅当耳机，有人给月亮换灯泡，圣诞老人也得排队取快递。新收录的「百景」从清晨的菜场一路逛到深夜，「节日」里有十八个节日，每个节日各有十张。</p><p>全部画面均由 AI 生成，场景为虚构。收藏只保存在当前浏览器。</p><a href="https://github.com/holynova/absurd-design">GitHub ↗</a> · v1.1.1</dialog>
-<dialog id="viewer"><button class="close" aria-label="关闭"><i data-i="close"></i></button><button id="prev" aria-label="上一张"><i data-i="back"></i></button>
-<article><img id="large" alt=""><div class="caption"><div><small></small><strong></strong></div><button id="keep" aria-label="收藏"><i data-i="heart"></i></button><a id="download" aria-label="下载大图" title="下载大图" download><i data-i="download"></i></a><button id="share" aria-label="分享" title="分享"><i data-i="share"></i></button></div></article><button id="next" aria-label="下一张"><i data-i="next"></i></button>
-<div id="actions" hidden><button id="copy">复制链接</button><button id="card">保存分享卡</button><button id="dismiss">取消</button></div><output aria-live="polite"></output></dialog>
+<footer>荒诞日常 · AI 影像集 &nbsp; v1.2.0 <a href="#top">回到顶部 ↑</a></footer>
+<dialog id="info"><button class="close" aria-label="关闭"><i data-i="close"></i></button><img src="icon.svg" width="52" alt=""><h2>荒诞日常</h2><p>如果耳机是口锅，地铁里能听见什么？</p><p>八辑共 515 张。有人拿锅当耳机，有人给月亮换灯泡，圣诞老人也得排队取快递。新收录的「百景」从清晨的菜场一路逛到深夜，「节日」里有十八个节日，每个节日各有十张。</p><p>全部画面均由 AI 生成，场景为虚构。收藏只保存在当前浏览器。</p><a href="https://github.com/holynova/absurd-design">GitHub ↗</a> · v1.2.0</dialog>
+<dialog id="viewer" aria-labelledby="photo-title">
+ <div class="viewer-head">
+  <button class="close" aria-label="关闭"><i data-i="close"></i></button>
+  <span id="position" aria-live="polite"></span>
+  <button id="zoom" aria-label="放大图片" aria-pressed="false"><i data-i="zoom"></i></button>
+ </div>
+ <button id="prev" aria-label="上一张"><i data-i="back"></i></button>
+ <article>
+  <div id="stage">
+   <div id="track"></div>
+   <button id="retry" hidden>大图加载失败，点此重试</button>
+  </div>
+  <div class="caption">
+   <div class="meta"><small></small><strong id="photo-title"></strong></div>
+   <button id="keep" aria-label="收藏" aria-pressed="false"><i data-i="heart"></i><span>收藏</span></button>
+   <button id="share" aria-label="分享" aria-controls="actions" aria-expanded="false"><i data-i="share"></i><span>分享</span></button>
+   <a id="download" aria-label="下载大图" title="下载大图" download><i data-i="download"></i><span>下载大图</span></a>
+  </div>
+ </article>
+ <button id="next" aria-label="下一张"><i data-i="next"></i></button>
+ <div id="actions" hidden>
+  <div role="group" aria-label="分享方式">
+   <button id="system-share" hidden><i data-i="share"></i>分享图片</button>
+   <button id="copy"><i data-i="link"></i>复制链接</button>
+   <button id="card"><i data-i="card"></i>保存分享卡</button>
+   <button id="dismiss">取消</button>
+  </div>
+ </div>
+ <output aria-live="polite"></output>
+</dialog>
 </body></html>
