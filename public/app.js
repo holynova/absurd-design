@@ -9,16 +9,31 @@ download:"M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6",share:"M12 15V2m-5 5 5-5 5 5M7 10H
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
 $$('i').forEach(i=>i.innerHTML=icon(i.dataset.i))
 const viewer=$('#viewer'),grid=$('#grid'),input=$('input'),actions=$('#actions'),large=$('#large')
-const all=Object.keys(titles).map(Number),vol=n=>[10,60,110,160,210,235].findIndex(end=>n<=end)+1,num=n=>String(n).padStart(3,'0')
-let likes=new Set(),filter=0,current,sequence=[],timer
+const vol=n=>volumes.findIndex(v=>n<=v.end)+1,num=n=>String(n).padStart(3,'0')
+const groups=$('#groups')
+const order=[7,8,1,2,3,4,5,6]
+const ids=Object.keys(titles).map(Number)
+const all=order.flatMap(i=>ids.filter(n=>vol(n)===i))
+function topic(n){
+ const i=vol(n)-1
+ const start=(volumes[i-1]?.end??0)+1
+ return volumes[i].groups?.[Math.floor((n-start)/10)]??''
+}
+let likes=new Set(),filter=0,group='',current,sequence=[],timer
 try{likes=new Set(JSON.parse(localStorage.getItem('absurd-hearts')||'[]'))}catch{}
 const liked=n=>likes.has(n)?'liked':''
 function render(){
  const q=input.value.trim()
- sequence=all.filter(n=>(filter===0||(filter==='saved'?likes.has(n):vol(n)===filter))&&(!q||titles[n].includes(q)||Number(q)===n))
+ sequence=all.filter(n=>(filter===0||(filter==='saved'?likes.has(n):vol(n)===filter))
+  &&(!group||topic(n)===group)
+  &&(!q||titles[n].includes(q)||Number(q)===n||topic(n).includes(q)||volumes[vol(n)-1].name.includes(q)))
  $('#saved small').textContent=likes.size
  $('#saved').classList.toggle('liked',filter==='saved')
- $$('nav button').forEach((b,i)=>b.classList.toggle('active',i===filter))
+ for(const b of $$('nav button, #groups button')){
+  const active=b.hasAttribute('data-vol')?+b.dataset.vol===filter:b.dataset.group===group
+  b.classList.toggle('active',active)
+  b.setAttribute('aria-pressed',active)
+ }
  grid.innerHTML=sequence.map(n=>'<figure><button class="photo" data-id="'+n+'"><img loading="lazy" width="480" style="height:auto" src="t/'+n+'.webp" alt="'+titles[n]+'"></button><figcaption><small>'+num(n)+'</small>'+titles[n]+'<button class="'+liked(n)+'" aria-label="收藏'+titles[n]+'" aria-pressed="'+likes.has(n)+'" data-save="'+n+'"><i>'+icon('heart')+'</i></button></figcaption></figure>').join('')
  $('#empty').hidden=!!sequence.length
  $('#empty').textContent=filter==='saved'&&!likes.size?'还没有收藏，点作品旁的爱心就能存到这里。':'没找到这张图，试试其他名称或编号。'
@@ -29,8 +44,32 @@ function toggle(n){
  $('#keep').className=liked(n);$('#keep').setAttribute('aria-pressed',likes.has(n))
  render()
 }
-function select(i){filter=i;input.value='';$('#find').hidden=true;render();$('.bar').scrollIntoView()}
-$$('nav button').forEach((b,i)=>b.onclick=()=>select(i))
+function select(i){
+ filter=i;group='';input.value='';$('#find').hidden=true
+ const topics=volumes[i-1]?.groups
+ groups.hidden=!topics
+ groups.replaceChildren()
+ if(topics)for(const name of ['',...topics]){
+  const button=document.createElement('button')
+  button.textContent=name||'本辑全部'
+  button.dataset.group=name
+  button.onclick=()=>{group=name;input.value='';render();$('.bar').scrollIntoView()}
+  groups.append(button)
+ }
+ render();$('.bar').scrollIntoView()
+}
+for(const i of [0,...order]){
+ const button=document.createElement('button')
+ button.dataset.vol=i
+ button.textContent=i?volumes[i-1].name:'全部'
+ if(!i||volumes[i-1].groups){
+  const count=document.createElement('sup')
+  count.textContent=i?volumes[i-1].end-volumes[i-2].end:all.length
+  button.append(count)
+ }
+ button.onclick=()=>select(i)
+ $('nav').append(button)
+}
 $('#saved').onclick=()=>select(filter==='saved'?0:'saved')
 $('#view').onclick=e=>e.currentTarget.setAttribute('aria-pressed',grid.classList.toggle('dense'))
 $('#search').onclick=()=>{
@@ -45,7 +84,7 @@ $('#info .close').onclick=()=>$('#info').close()
 function show(n){
  current=n;actions.hidden=true;$('output').textContent=''
  large.src='p/'+n+'.webp';large.alt=titles[n]
- $('.caption small').textContent='VOL. 0'+vol(n)+'  /  № '+num(n)
+ $('.caption small').textContent=(topic(n)||'VOL. '+String(vol(n)).padStart(2,'0'))+'  /  № '+num(n)
  $('.caption strong').textContent=titles[n]
  $('#keep').className=liked(n);$('#keep').setAttribute('aria-pressed',likes.has(n))
  $('#download').href=large.src;$('#download').download=num(n)+'-'+titles[n]+'.webp'
