@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {createHash} from 'node:crypto'
 const {titles,volumes}=vm.runInNewContext(fs.readFileSync('public/catalog.js','utf8')+';({titles,volumes})')
 const total=Object.keys(titles).length
-assert.equal(total,715)
+assert.equal(total,1000)
 assert.equal(new Set(Object.values(titles)).size,total)
 assert.equal(volumes.at(-1).end,total)
 let start=1
@@ -12,7 +12,7 @@ for(const {name,end,groups} of volumes){
  assert(end>=start,name)
  if(groups){
   assert.equal(new Set(groups).size,groups.length)
-  assert.equal(end-start+1,groups.length*10,name)
+  assert.equal(Math.ceil((end-start+1)/10),groups.length,name)
  }
  start=end+1
 }

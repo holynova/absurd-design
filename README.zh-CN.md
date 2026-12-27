@@ -2,7 +2,11 @@
 
 [English](README.md) · [打开画廊](https://absurd-design.xiaosang.cc/) · [源码](https://github.com/holynova/absurd-design)
 
-早点摊的大姐用煎饼补路，皮影戏里的武将下台吃盒饭，宇航员拎着菜赶末班车。十辑共 715 张 AI 生成的虚构影像。
+清早给公鸡上发条，出门给铁轨扎辫子，睡前到小卖部买五分钟懒觉。十三辑共 1000 张 AI 生成的虚构影像。
+
+- 第十一辑「街坊」收录 100 张（716–815）。从[弄堂的第一声鸡鸣](https://absurd-design.xiaosang.cc/#716)开始，逛过花鸟市场和五金店，最后在宵夜摊[刷月亮结账](https://absurd-design.xiaosang.cc/#815)。
+- 第十二辑「远行」收录 100 张（816–915）。沿着[扎了辫子的铁轨](https://absurd-design.xiaosang.cc/#816)出发，住水乡客栈、逛盐湖，天亮前[哄星星睡觉](https://absurd-design.xiaosang.cc/#915)。
+- 第十三辑「入梦」收录 85 张（916–1000）。过了[睡意安检](https://absurd-design.xiaosang.cc/#916)，家具出逃，影子放假。最后五张[「千张之约」](https://absurd-design.xiaosang.cc/#996)里，[第一张里戴锅当耳机的大叔](https://absurd-design.xiaosang.cc/#1)又回到了[《千家灯火》](https://absurd-design.xiaosang.cc/#1000)里。
 
 - 第九辑「人间有戏」收录 100 张（516–615）。从[早点铺](https://absurd-design.xiaosang.cc/#516)逛到旧货市场、理发店、小剧场和博物馆，最后回家[给整栋楼盖好被子](https://absurd-design.xiaosang.cc/#615)。
 - 第十辑「山海营业」收录 100 张（616–715）。从[云端工厂](https://absurd-design.xiaosang.cc/#616)出发，路过沙漠、渔港、冰川和海底社区，最后坐上[下班回地球](https://absurd-design.xiaosang.cc/#715)的公交车。
@@ -10,7 +14,7 @@
 - 第七辑「百景」收录 100 张（236–335），从街边摊、菜市场、火车站逛到办公室和深夜街头。
 - 第八辑「节日」收录 180 张（336–515），元旦、春节、元宵节、清明节、劳动节、儿童节、端午节、七夕、中秋节、国庆节、万圣节、圣诞节、情人节、妇女节、母亲节、父亲节、教师节、重阳节各 10 张。原圣诞辑的 25 张（211–235）另计。
 
-![首页展示煎饼补路和人间有戏](assets/screenshot.png)
+![画廊首页展示第 1000 张《千家灯火》和弄堂清晨系列](assets/screenshot.png)
 
 ## 看图
 
@@ -30,6 +34,6 @@ pnpm run check
 pnpm run preview
 ```
 
-打开[本地画廊](http://127.0.0.1:4186/)。正式站使用 Umami 统计访问量。当前版本为 1.3.0。
+打开[本地画廊](http://127.0.0.1:4186/)。正式站使用 Umami 统计访问量。当前版本为 1.4.0。
 
 <img width="148" src="assets/qr.png" alt="扫码打开画廊">
