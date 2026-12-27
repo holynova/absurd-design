@@ -23,8 +23,8 @@ try{
  await page.screenshot({path:out+width+'.png'})
  if(width===1440&&!live&&process.argv.includes("--poster"))await page.screenshot({path:"public/poster.jpg",clip:{x:0,y:0,width:1440,height:756},quality:90})
  assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
- assert.equal(await page.locator('figure').count(),515)
- assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'236')
+ assert.equal(await page.locator('figure').count(),715)
+ assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'516')
  const scrollPosition=()=>page.evaluate(()=>window.scrollY)
  const pinnedAt=await page.locator('.bar').evaluate(bar=>Math.round(bar.getBoundingClientRect().top))
  for(const selector of ['[data-vol="8"]','[data-group="端午节"]','#search','#find button']){
@@ -43,12 +43,12 @@ try{
  assert.equal(bar.y,0)
  assert(Math.abs(firstPhoto.y-bar.height)<=1)
  await page.evaluate(()=>scrollTo(0,0))
- for(const [i,n] of [1,11,61,111,161,211,236,336].entries()){
+ for(const [i,n] of [1,11,61,111,161,211,236,336,516,616].entries()){
   await page.click('[data-vol="'+(i+1)+'"]')
-  assert.equal(await page.locator('figure').count(),[10,50,50,50,50,25,100,180][i])
+  assert.equal(await page.locator('figure').count(),[10,50,50,50,50,25,100,180,100,100][i])
   assert.equal(await page.locator('figure button.photo').first().getAttribute('data-id'),String(n))
  }
- for(const [i,first,count] of [[7,236,10],[8,336,18]]){
+ for(const [i,first,count] of [[9,516,10],[10,616,10],[7,236,10],[8,336,18]]){
   await page.click('[data-vol="'+i+'"]')
   const buttons=page.locator('#groups button')
   assert.equal(await buttons.count(),count+1)
@@ -82,19 +82,25 @@ try{
  await page.fill('input','重阳节')
  assert.equal(await page.locator('figure').count(),10)
  assert.equal(await page.locator('figure .photo').last().getAttribute('data-id'),'515')
+ await page.fill('input','山海营业')
+ assert.equal(await page.locator('figure').count(),100)
+ await page.fill('input','早点铺')
+ assert.equal(await page.locator('figure').count(),10)
+ await page.fill('input','下班回地球')
+ assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'715')
  await page.fill('input','235')
  assert.equal(await page.locator('figure').count(),1)
- await page.goto(url+'#515');await page.reload({waitUntil:'domcontentloaded'})
- await page.waitForSelector('#large[src="p/515.webp"]')
+ await page.goto(url+'#715');await page.reload({waitUntil:'domcontentloaded'})
+ await page.waitForSelector('#large[src="p/715.webp"]')
  await page.locator('#large').evaluate(el=>el.decode())
- const download=page.waitForEvent('download');await page.click('#download');assert((await download).suggestedFilename().includes('515'))
+ const download=page.waitForEvent('download');await page.click('#download');assert((await download).suggestedFilename().includes('715'))
  if(qr){
   await page.click('#share')
   const wait=page.waitForEvent('download');await page.click('#card')
   const file=await wait
-  if(width===390)await file.saveAs(out+'card-515.png')
+  if(width===390)await file.saveAs(out+'card-715.png')
   const p=PNG.sync.read(fs.readFileSync(await file.path()))
-  assert.equal(jsQR(p.data,p.width,p.height)?.data,'https://absurd-design.xiaosang.cc/#515')
+  assert.equal(jsQR(p.data,p.width,p.height)?.data,'https://absurd-design.xiaosang.cc/#715')
  }
  assert.deepEqual(errors,[])
  await page.close();console.log('passed',width)
