@@ -23,8 +23,8 @@ try{
  await page.screenshot({path:out+width+'.png'})
  if(width===1440&&!live&&process.argv.includes("--poster"))await page.screenshot({path:"public/poster.jpg",clip:{x:0,y:0,width:1440,height:756},quality:90})
  assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
- assert.equal(await page.locator('figure').count(),715)
- assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'516')
+ assert.equal(await page.locator('figure').count(),1000)
+ assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'716')
  const scrollPosition=()=>page.evaluate(()=>window.scrollY)
  const pinnedAt=await page.locator('.bar').evaluate(bar=>Math.round(bar.getBoundingClientRect().top))
  for(const selector of ['[data-vol="8"]','[data-group="端午节"]','#search','#find button']){
@@ -43,18 +43,18 @@ try{
  assert.equal(bar.y,0)
  assert(Math.abs(firstPhoto.y-bar.height)<=1)
  await page.evaluate(()=>scrollTo(0,0))
- for(const [i,n] of [1,11,61,111,161,211,236,336,516,616].entries()){
+ for(const [i,n] of [1,11,61,111,161,211,236,336,516,616,716,816,916].entries()){
   await page.click('[data-vol="'+(i+1)+'"]')
-  assert.equal(await page.locator('figure').count(),[10,50,50,50,50,25,100,180,100,100][i])
+  assert.equal(await page.locator('figure').count(),[10,50,50,50,50,25,100,180,100,100,100,100,85][i])
   assert.equal(await page.locator('figure button.photo').first().getAttribute('data-id'),String(n))
  }
- for(const [i,first,count] of [[9,516,10],[10,616,10],[7,236,10],[8,336,18]]){
+ for(const [i,first,count] of [[11,716,10],[12,816,10],[13,916,9],[9,516,10],[10,616,10],[7,236,10],[8,336,18]]){
   await page.click('[data-vol="'+i+'"]')
   const buttons=page.locator('#groups button')
   assert.equal(await buttons.count(),count+1)
   for(let j=0;j<count;j++){
    await buttons.nth(j+1).click()
-   assert.equal(await page.locator('figure').count(),10)
+   assert.equal(await page.locator('figure').count(),i===13&&j===8?5:10)
    assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),String(first+10*j))
    assert(await page.evaluate(()=>document.body.scrollWidth<=innerWidth))
   }
@@ -88,19 +88,26 @@ try{
  assert.equal(await page.locator('figure').count(),10)
  await page.fill('input','下班回地球')
  assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'715')
+ await page.fill('input','千张之约')
+ assert.equal(await page.locator('figure').count(),5)
+ assert.equal(await page.locator('figure .photo').first().getAttribute('data-id'),'996')
+ assert.equal(await page.locator('figure .photo').last().getAttribute('data-id'),'1000')
+ await page.fill('input','1000')
+ assert.equal(await page.locator('figure').count(),1)
+ assert.equal(await page.locator('figure img').getAttribute('alt'),'千家灯火')
  await page.fill('input','235')
  assert.equal(await page.locator('figure').count(),1)
- await page.goto(url+'#715');await page.reload({waitUntil:'domcontentloaded'})
- await page.waitForSelector('#large[src="p/715.webp"]')
+ await page.goto(url+'#1000');await page.reload({waitUntil:'domcontentloaded'})
+ await page.waitForSelector('#large[src="p/1000.webp"]')
  await page.locator('#large').evaluate(el=>el.decode())
- const download=page.waitForEvent('download');await page.click('#download');assert((await download).suggestedFilename().includes('715'))
+ const download=page.waitForEvent('download');await page.click('#download');assert((await download).suggestedFilename().includes('1000'))
  if(qr){
   await page.click('#share')
   const wait=page.waitForEvent('download');await page.click('#card')
   const file=await wait
-  if(width===390)await file.saveAs(out+'card-715.png')
+  if(width===390)await file.saveAs(out+'card-1000.png')
   const p=PNG.sync.read(fs.readFileSync(await file.path()))
-  assert.equal(jsQR(p.data,p.width,p.height)?.data,'https://absurd-design.xiaosang.cc/#715')
+  assert.equal(jsQR(p.data,p.width,p.height)?.data,'https://absurd-design.xiaosang.cc/#1000')
  }
  assert.deepEqual(errors,[])
  await page.close();console.log('passed',width)
