@@ -15,7 +15,7 @@ $$('i').forEach(i=>i.innerHTML=icon(i.dataset.i))
 const grid=$('#grid'),input=$('input')
 const vol=n=>volumes.findIndex(v=>n<=v.end)+1,num=n=>String(n).padStart(3,'0')
 const groups=$('#groups')
-const order=[7,8,1,2,3,4,5,6]
+const order=[9,10,7,8,1,2,3,4,5,6]
 const ids=Object.keys(titles).map(Number)
 const all=order.flatMap(i=>ids.filter(n=>vol(n)===i))
 function topic(n){
