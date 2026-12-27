@@ -2,7 +2,21 @@
 
 [简体中文](README.zh-CN.md) · [Open gallery](https://absurd-design.xiaosang.cc/) · [Source](https://github.com/holynova/absurd-design)
 
-Wind up the rooster at dawn, braid the railway tracks and buy five more minutes of sleep at the corner shop. Explore 1,000 fictional AI photographs across thirteen volumes.
+Wring out a raincloud, flip a crepe on the Moon and help a T. rex pick up a peanut with extra-long chopsticks. Explore 1,200 fictional AI photographs in 33 volumes.
+
+## Volumes 14–33
+
+Each volume contains ten photographs. The links open the first image of each volume. Choose 选辑 in the gallery to browse one volume at a time.
+
+| 14–18 | 19–23 | 24–28 | 29–33 |
+|---|---|---|---|
+| [14 · Weather Service](https://absurd-design.xiaosang.cc/#1001) | [19 · Freshwater Games](https://absurd-design.xiaosang.cc/#1051) | [24 · Snowman Town](https://absurd-design.xiaosang.cc/#1101) | [29 · Dinosaurs in Town](https://absurd-design.xiaosang.cc/#1151) |
+| [15 · Shop Cats](https://absurd-design.xiaosang.cc/#1011) | [20 · Rooftop Farms](https://absurd-design.xiaosang.cc/#1061) | [25 · The Bamboo Store](https://absurd-design.xiaosang.cc/#1111) | [30 · Lunar Night Market](https://absurd-design.xiaosang.cc/#1161) |
+| [16 · Porcelain Town](https://absurd-design.xiaosang.cc/#1021) | [21 · Underground](https://absurd-design.xiaosang.cc/#1071) | [26 · Hot Pot Harbor](https://absurd-design.xiaosang.cc/#1121) | [31 · Giant Lost and Found](https://absurd-design.xiaosang.cc/#1171) |
+| [17 · Urban Wildlife](https://absurd-design.xiaosang.cc/#1031) | [22 · Board Games](https://absurd-design.xiaosang.cc/#1081) | [27 · Vegetable Orchestra](https://absurd-design.xiaosang.cc/#1131) | [32 · Idioms in Action](https://absurd-design.xiaosang.cc/#1181) |
+| [18 · Sound Workshop](https://absurd-design.xiaosang.cc/#1041) | [23 · Express Delivery](https://absurd-design.xiaosang.cc/#1091) | [28 · Indoor Landscapes](https://absurd-design.xiaosang.cc/#1141) | [33 · After Hours](https://absurd-design.xiaosang.cc/#1191) |
+
+## Earlier volumes
 
 - Volume 11, **Neighbors** (716–815), starts with a [clockwork rooster](https://absurd-design.xiaosang.cc/#716) and ends with a [late-night snack paid for by moonlight](https://absurd-design.xiaosang.cc/#815).
 - Volume 12, **On the Road** (816–915), follows [braided rails](https://absurd-design.xiaosang.cc/#816) to a riverside inn, a salt lake and a [mountaintop observatory](https://absurd-design.xiaosang.cc/#915).
@@ -14,7 +28,7 @@ Wind up the rooster at dawn, braid the railway tracks and buy five more minutes 
 - Volume 7 adds 100 scenes (236–335) in ten settings, from produce markets to late-night streets.
 - Volume 8 adds 180 photographs (336–515) for eighteen holidays, ten per holiday. The original 25-picture Christmas special (211–235) stays in volume 6.
 
-![Gallery with the thousandth photograph and scenes from a Shanghai alley](assets/screenshot.png)
+![A neighbor wrings out a raincloud on the gallery homepage](assets/screenshot.png)
 
 ## Browse
 
@@ -34,6 +48,6 @@ pnpm run check
 pnpm run preview
 ```
 
-Open [localhost:4186](http://127.0.0.1:4186/). The production site uses Umami for traffic statistics. Version 1.4.0.
+Open [localhost:4186](http://127.0.0.1:4186/). The production site uses Umami for traffic statistics. Version 1.5.0.
 
 <img width="148" src="assets/qr.png" alt="Scan to open the gallery">

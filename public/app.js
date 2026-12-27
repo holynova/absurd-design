@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)]
 const paths={
+down:"m6 9 6 6 6-6",
 heart:"M12 21 3 12C-3 5 6 0 12 6C18 0 27 5 21 12Z",
 out:"M6 18 18 6M6 6h12v12",shuffle:"M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3",
 search:"M17 17l5 5M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0",
@@ -15,7 +16,8 @@ $$('i').forEach(i=>i.innerHTML=icon(i.dataset.i))
 const grid=$('#grid'),input=$('input')
 const vol=n=>volumes.findIndex(v=>n<=v.end)+1,num=n=>String(n).padStart(3,'0')
 const groups=$('#groups')
-const order=[11,12,13,9,10,7,8,1,2,3,4,5,6]
+const newVolumes=volumes.slice(13).map((_,i)=>i+14)
+const order=[...newVolumes,11,12,13,9,10,7,8,1,2,3,4,5,6]
 const ids=Object.keys(titles).map(Number)
 const all=order.flatMap(i=>ids.filter(n=>vol(n)===i))
 function topic(n){
@@ -33,7 +35,7 @@ function render(){
   &&(!q||titles[n].includes(q)||Number(q)===n||topic(n).includes(q)||volumes[vol(n)-1].name.includes(q)))
  $('#saved small').textContent=likes.size
  $('#saved').classList.toggle('liked',filter==='saved')
- for(const b of $$('nav button, #groups button')){
+ for(const b of $$('[data-vol], #groups button')){
   const active=b.hasAttribute('data-vol')?+b.dataset.vol===filter:b.dataset.group===group
   b.classList.toggle('active',active)
   b.setAttribute('aria-pressed',active)
@@ -68,19 +70,43 @@ function select(i){
   groups.append(button)
  }
  render();scrollTo(0,y)
+ const active=nav.querySelector('.active')
+ if(active){
+  const left=active.offsetLeft-nav.scrollLeft
+  if(left<0||left+active.offsetWidth>nav.clientWidth-24)
+   nav.scrollLeft=active.offsetLeft-(nav.clientWidth-active.offsetWidth)/2
+ }else nav.scrollLeft=0
 }
-for(const i of [0,...order]){
- const button=document.createElement('button')
- button.dataset.vol=i
- button.textContent=i?volumes[i-1].name:'全部'
- if(!i||volumes[i-1].groups){
-  const count=document.createElement('sup')
-  count.textContent=i?volumes[i-1].end-volumes[i-2].end:all.length
-  button.append(count)
- }
- button.onclick=()=>select(i)
- $('nav').append(button)
+const nav=$('nav'),albums=$('#albums'),list=$('#album-list')
+const allButton=$('[data-vol="0"]')
+allButton.querySelector('sup').textContent=all.length
+allButton.onclick=()=>select(0)
+for(const i of order){
+ const {name}=volumes[i-1]
+ const tab=document.createElement('button')
+ tab.dataset.vol=i
+ tab.textContent=name
+ tab.onclick=()=>select(i)
+ nav.append(tab)
 }
+for(const i of [...newVolumes,...volumes.slice(0,13).map((_,i)=>i+1)]){
+ const {name,end}=volumes[i-1]
+ const count=end-(volumes[i-2]?.end??0)
+ const entry=document.createElement('button')
+ entry.dataset.album=i
+ entry.innerHTML='<small>'+String(i).padStart(2,'0')+' · '+count+' 张</small>'+name
+ entry.onclick=()=>{albums.close();select(i)}
+ list.append(entry)
+}
+$('#browse').onclick=()=>{
+ for(const b of list.children)b.setAttribute('aria-pressed',+b.dataset.album===filter)
+ albums.showModal()
+ list.scrollTop=0
+ const selected=list.querySelector('[aria-pressed="true"]')
+ if(selected)selected.focus()
+}
+$('.album-head button').onclick=()=>albums.close()
+albums.onclick=e=>{if(e.target===albums)albums.close()}
 $('#saved').onclick=()=>select(filter==='saved'?0:'saved')
 $('#view').onclick=e=>e.currentTarget.setAttribute('aria-pressed',grid.classList.toggle('dense'))
 $('#search').onclick=()=>{
