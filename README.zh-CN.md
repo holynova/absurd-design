@@ -2,7 +2,21 @@
 
 [English](README.md) · [打开画廊](https://absurd-design.xiaosang.cc/) · [源码](https://github.com/holynova/absurd-design)
 
-清早给公鸡上发条，出门给铁轨扎辫子，睡前到小卖部买五分钟懒觉。十三辑共 1000 张 AI 生成的虚构影像。
+把云朵拧干，把煎饼摊搬上月球，再教霸王龙用两米长的筷子夹花生。三十三辑共 1200 张 AI 生成的虚构影像。
+
+## 第十四至三十三辑
+
+每辑 10 张。点下面的链接可直达各辑第一张。在画廊点「选辑」可单独浏览任意一辑。
+
+| 第 14–18 辑 | 第 19–23 辑 | 第 24–28 辑 | 第 29–33 辑 |
+|---|---|---|---|
+| [14 · 天气家政](https://absurd-design.xiaosang.cc/#1001) | [19 · 河鲜运动会](https://absurd-design.xiaosang.cc/#1051) | [24 · 雪人小镇](https://absurd-design.xiaosang.cc/#1101) | [29 · 恐龙回城](https://absurd-design.xiaosang.cc/#1151) |
+| [15 · 猫掌柜](https://absurd-design.xiaosang.cc/#1011) | [20 · 楼顶农场](https://absurd-design.xiaosang.cc/#1061) | [25 · 竹林百货](https://absurd-design.xiaosang.cc/#1111) | [30 · 月面夜市](https://absurd-design.xiaosang.cc/#1161) |
+| [16 · 瓷都奇事](https://absurd-design.xiaosang.cc/#1021) | [21 · 地铁深处](https://absurd-design.xiaosang.cc/#1071) | [26 · 火锅码头](https://absurd-design.xiaosang.cc/#1121) | [31 · 巨人失物](https://absurd-design.xiaosang.cc/#1171) |
+| [17 · 城市野生](https://absurd-design.xiaosang.cc/#1031) | [22 · 棋盘江湖](https://absurd-design.xiaosang.cc/#1081) | [27 · 蔬果乐团](https://absurd-design.xiaosang.cc/#1131) | [32 · 成语现场](https://absurd-design.xiaosang.cc/#1181) |
+| [18 · 声音作坊](https://absurd-design.xiaosang.cc/#1041) | [23 · 急件快递](https://absurd-design.xiaosang.cc/#1091) | [28 · 屋里山河](https://absurd-design.xiaosang.cc/#1141) | [33 · 收工以后](https://absurd-design.xiaosang.cc/#1191) |
+
+## 前十三辑
 
 - 第十一辑「街坊」收录 100 张（716–815）。从[弄堂的第一声鸡鸣](https://absurd-design.xiaosang.cc/#716)开始，逛过花鸟市场和五金店，最后在宵夜摊[刷月亮结账](https://absurd-design.xiaosang.cc/#815)。
 - 第十二辑「远行」收录 100 张（816–915）。沿着[扎了辫子的铁轨](https://absurd-design.xiaosang.cc/#816)出发，住水乡客栈、逛盐湖，天亮前[哄星星睡觉](https://absurd-design.xiaosang.cc/#915)。
@@ -14,7 +28,7 @@
 - 第七辑「百景」收录 100 张（236–335），从街边摊、菜市场、火车站逛到办公室和深夜街头。
 - 第八辑「节日」收录 180 张（336–515），元旦、春节、元宵节、清明节、劳动节、儿童节、端午节、七夕、中秋节、国庆节、万圣节、圣诞节、情人节、妇女节、母亲节、父亲节、教师节、重阳节各 10 张。原圣诞辑的 25 张（211–235）另计。
 
-![画廊首页展示第 1000 张《千家灯火》和弄堂清晨系列](assets/screenshot.png)
+![画廊首页与《云朵拧干》](assets/screenshot.png)
 
 ## 看图
 
@@ -34,6 +48,6 @@ pnpm run check
 pnpm run preview
 ```
 
-打开[本地画廊](http://127.0.0.1:4186/)。正式站使用 Umami 统计访问量。当前版本为 1.4.0。
+打开[本地画廊](http://127.0.0.1:4186/)。正式站使用 Umami 统计访问量。当前版本为 1.5.0。
 
 <img width="148" src="assets/qr.png" alt="扫码打开画廊">
